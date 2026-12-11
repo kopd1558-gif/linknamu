@@ -8,41 +8,46 @@ import { getClickCounts } from "@/lib/mongodb";
 export const dynamic = "force-dynamic";
 
 /**
- * 메인 페이지 (wireframe.png 기준)
+ * 메인 페이지
  *  ┌──────────────┐
  *  │     (사진)    │  원형 프로필 사진
  *  │     이름      │
  *  │   한 줄 소개   │
  *  │ [ GitHub   ] │  링크 카드 목록 (세로)
  *  │ [ LinkedIn ] │
- *  │ [ Blog     ] │
+ *  │ [ 이메일    ] │
  *  └──────────────┘
  */
 export default async function Home() {
   const counts = await getClickCounts();
 
   return (
-    <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col px-6 pb-10 pt-16 sm:pt-20">
-      {/* 다크모드 토글: 와이어프레임 레이아웃을 밀어내지 않도록 우측 상단에 띄워 둡니다. */}
-      <div className="absolute right-5 top-5">
-        <ThemeToggle />
+    <>
+      {/* 배경 장식: 카드의 유리 효과가 살아나도록 은은한 빛 번짐을 깔아 둡니다. */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl dark:bg-amber-700/10" />
+        <div className="absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-orange-300/30 blur-3xl dark:bg-orange-800/10" />
       </div>
 
-      {/* 상단: 원형 프로필 사진 · 이름 · 한 줄 소개 */}
-      <Profile profile={profile} />
+      <main className="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col px-7 pb-10 pt-20 sm:pt-24">
+        <div className="absolute right-6 top-6">
+          <ThemeToggle />
+        </div>
 
-      {/* 하단: 링크 카드 목록 */}
-      <ul className="mt-10 flex flex-col gap-4">
-        {links.map((link) => (
-          <li key={link.id}>
-            <LinkCard link={link} initialCount={counts[link.id] ?? 0} />
-          </li>
-        ))}
-      </ul>
+        <Profile profile={profile} />
 
-      <footer className="mt-auto pt-12 text-center text-xs text-neutral-400 dark:text-neutral-600">
-        🌳 링크나무
-      </footer>
-    </main>
+        <ul className="mt-12 flex flex-col gap-4">
+          {links.map((link) => (
+            <li key={link.id}>
+              <LinkCard link={link} initialCount={counts[link.id] ?? 0} />
+            </li>
+          ))}
+        </ul>
+
+        <footer className="mt-auto pt-16 text-center text-xs tracking-wide text-stone-400 dark:text-stone-500">
+          🌳 링크나무
+        </footer>
+      </main>
+    </>
   );
 }

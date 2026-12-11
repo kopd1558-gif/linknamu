@@ -11,17 +11,17 @@ export type LinkItem = {
 export type Profile = {
   name: string;
   bio: string;
-  image: string; // public/ 폴더 기준 경로 또는 외부 URL
+  image?: string; // public/ 폴더 기준 경로 또는 외부 URL (비워 두면 빈 원으로 표시)
 };
 
 export const profile: Profile = {
-  name: "고피디",
-  bio: "초보 바이브코더",
-  image: "/profile.svg", // 더미 사진
+  name: "고일오",
+  bio: "초보 바이브 코더 | 요즘에는 바이브 코딩에 관심이 많아요",
+  image: "/profile.jpg",
 };
 
 export const links: LinkItem[] = [
-  { id: "github", title: "GitHub", url: "https://github.com", icon: "💻" },
+  { id: "github", title: "GitHub", url: "https://github.com/kopd1558-gif", icon: "💻" },
   { id: "linkedin", title: "LinkedIn", url: "https://www.linkedin.com", icon: "💼" },
-  { id: "blog", title: "Blog", url: "https://example.com", icon: "✍️" },
+  { id: "email", title: "이메일", url: "mailto:kopd1558@gmail.com", icon: "✉️" },
 ];

@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 body {
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-    "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+  word-break: keep-all; /* 한글이 단어 중간에서 줄바꿈되지 않도록 */
+  min-height: 100vh;
+  /* 크림색 → 연한 살구색 그라데이션 */
+  background: linear-gradient(160deg, #fdf9f3 0%, #fcefe3 55%, #f9dfcc 100%) fixed;
+}
+
+html.dark body {
+  /* 어두운 화면: 같은 따뜻한 톤을 낮은 밝기로 */
+  background: linear-gradient(160deg, #1d1916 0%, #241c18 55%, #2e211b 100%) fixed;
 }
