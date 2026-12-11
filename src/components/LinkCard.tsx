@@ -1,18 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import type { LinkItem } from "@/data/profile";
 
 type Props = {
   link: LinkItem;
-  initialCount: number;
+  count: number;
+  onClicked: () => void; // 화면의 숫자를 바로 1 올립니다.
 };
 
-export default function LinkCard({ link, initialCount }: Props) {
-  const [count, setCount] = useState(initialCount);
-
+export default function LinkCard({ link, count, onClicked }: Props) {
   const handleClick = () => {
-    setCount((c) => c + 1);
+    onClicked();
     const body = JSON.stringify({ linkId: link.id });
     // 새 탭으로 이동해도 요청이 끊기지 않도록 sendBeacon을 우선 사용합니다.
     const sent =

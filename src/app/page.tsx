@@ -1,11 +1,7 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import Profile from "@/components/Profile";
 import ThemeToggle from "@/components/ThemeToggle";
 import { links, profile } from "@/data/profile";
-import { getClickCounts } from "@/lib/mongodb";
-
-// 클릭 수를 매 요청마다 최신으로 보여주기 위해 동적 렌더링합니다.
-export const dynamic = "force-dynamic";
 
 /**
  * 메인 페이지
@@ -18,9 +14,8 @@ export const dynamic = "force-dynamic";
  *  │ [ 이메일    ] │
  *  └──────────────┘
  */
-export default async function Home() {
-  const counts = await getClickCounts();
-
+// 페이지는 바로 그려지고, 클릭 수는 LinkList가 열린 뒤에 따로 불러옵니다.
+export default function Home() {
   return (
     <>
       {/* 배경 장식: 카드의 유리 효과가 살아나도록 은은한 빛 번짐을 깔아 둡니다. */}
@@ -36,13 +31,7 @@ export default async function Home() {
 
         <Profile profile={profile} />
 
-        <ul className="mt-12 flex flex-col gap-4">
-          {links.map((link) => (
-            <li key={link.id}>
-              <LinkCard link={link} initialCount={counts[link.id] ?? 0} />
-            </li>
-          ))}
-        </ul>
+        <LinkList links={links} />
 
         <footer className="mt-auto pt-16 text-center text-xs tracking-wide text-stone-400 dark:text-stone-500">
           🌳 링크나무

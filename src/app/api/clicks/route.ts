@@ -9,7 +9,8 @@ const validIds = new Set(links.map((l) => l.id));
 // GET /api/clicks → { counts: { [linkId]: number } }
 export async function GET() {
   const counts = await getClickCounts();
-  return NextResponse.json({ counts });
+  // 항상 최신 값을 보여주도록 브라우저·CDN이 저장해 두지 않게 합니다.
+  return NextResponse.json({ counts }, { headers: { "Cache-Control": "no-store" } });
 }
 
 // POST /api/clicks  body: { linkId: string } → 해당 링크 클릭 수 +1
